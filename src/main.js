@@ -19,6 +19,7 @@ const TITLE_MOVES = 'f5d6c3d3c4f4c5b3c2e3d2c6b4a3f3c1b5a4e7e1a6b6a7e2c7c8d8';
 
 async function main() {
   const settings = loadSettings();
+  const online = onlineAvailable(); // 読み込みと並行して確かめておく
   // 盤の座標は画像として描くので、先に書体を読み込む
   await Promise.all([document.fonts.load('600 70px Cinzel'), document.fonts.load('600 90px "Cormorant Garamond"')]).catch(() => {});
   const stage = await Stage.create($('stage'));
@@ -69,7 +70,7 @@ async function main() {
   window.othello = game;
   showTitle(0);
   stage.start();
-  if (await onlineAvailable()) {
+  if (await online) {
     $('t-online').hidden = false;
     checkInvite();
     addEventListener('hashchange', checkInvite);

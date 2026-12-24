@@ -7,11 +7,13 @@ const origin = location.protocol === 'app:' ? DESKTOP_SERVER : location.origin;
 /** ネット対戦のサーバーがある場所で開かれているか */
 export async function onlineAvailable() {
   if (!/^https?:/.test(origin)) return false;
-  try {
-    const r = await fetch(`${origin}/api/health`, { cache: 'no-store', signal: AbortSignal.timeout(6000) });
-    return r.ok && (await r.json()).ok === true;
-  } catch {
-    return false;
+  for (let wait = 2000; ; wait = Math.min(60000, wait * 2)) {
+    try {
+      const r = await fetch(`${origin}/api/health`, { cache: 'no-store' });
+      // 返事はあるがサーバーの答えでなければ、ネット対戦のない場所に置かれている
+      if (r.status < 500 && r.status !== 429) return r.ok && (await r.json().catch(() => ({}))).ok === true;
+    } catch { /* 通信できないときは、間をあけて確かめ直す */ }
+    await new Promise((resolve) => { setTimeout(resolve, wait); });
   }
 }
 
