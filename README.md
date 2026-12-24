@@ -1,6 +1,6 @@
-# オセロ 3D
+# リバーシ3D
 
-暗いバーのテーブルに置いた盤で遊ぶ、3Dのオセロです。ブラウザと Windows アプリの両方で、同じコードが動きます。
+暗いバーのテーブルに置いた盤で遊ぶ、3Dのリバーシです。ブラウザと Windows アプリの両方で、同じコードが動きます。
 
 - **CPU対戦**（入門・初級・中級・上級・達人）と、人間対人間（1台を2人で交互に使う）の対局。「対戦相手」で「人間（2人で交互）」を選ぶ
 - 待った、ヒント、形勢、投了、棋譜の閲覧と途中からの再開、保存・読込（6か所）、自動保存
@@ -61,7 +61,7 @@ npm run electron   # Windows版と同じ画面を手元で起動
 
 ### Windows版の公開
 
-`main` または `claude/**` に push すると、GitHub Actions がテストをして `Othello3D-Setup.exe` を作り、起動するところまで確認します。
+`main` または `claude/**` に push すると、GitHub Actions がテストをして `Reversi3D-Setup.exe` を作り、起動するところまで確認します。
 `package.json` の `version` に対応するリリースがまだなければ、GitHub のリリースに公開します。**新しい exe を公開するときは `version` を上げてください。**
 
 インストーラーには署名をしていないため、初回に Windows の警告が出ることがあります（「詳細情報」→「実行」で進めます）。
@@ -75,5 +75,3 @@ npm run electron   # Windows版と同じ画面を手元で起動
 | 木目・フェルト・象牙・背景の画像 | 自作（計算で生成） |
 | 書体 | [Cinzel](https://fonts.google.com/specimen/Cinzel)、[Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond)（SIL Open Font License 1.1） |
 | 3D描画 | [three.js](https://threejs.org/)（MITライセンス） |
-
-「オセロ」「Othello」は株式会社メガハウスの登録商標です。このリポジトリは個人が作ったもので、同社とは関係ありません。

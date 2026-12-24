@@ -38,12 +38,12 @@ jobs:
       - name: できたアプリを起動して確認
         shell: bash
         run: |
-          ./release/win-unpacked/Othello3D.exe --smoke-test --enable-unsafe-swiftshader --ignore-gpu-blocklist > smoke.log 2>&1 || { cat smoke.log; exit 1; }
+          ./release/win-unpacked/Reversi3D.exe --smoke-test --enable-unsafe-swiftshader --ignore-gpu-blocklist > smoke.log 2>&1 || { cat smoke.log; exit 1; }
           cat smoke.log
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: release/Othello3D-Setup.exe
+          path: release/Reversi3D-Setup.exe
           if-no-files-found: error
 
   # package.json の version に対応するリリースがまだ無いときだけ公開する
@@ -64,6 +64,6 @@ jobs:
           if gh release view "$VERSION" >/dev/null 2>&1; then
             echo "$VERSION は公開済みです。新しく公開するには package.json の version を上げてください"
           else
-            gh release create "$VERSION" out/Othello3D-Setup.exe --target "$GITHUB_SHA" --title "オセロ 3D $VERSION" \
-              --notes "Windows 版のインストーラーです。Othello3D-Setup.exe をダウンロードして実行してください。署名をしていないため、初回に Windows の警告が出ることがあります（「詳細情報」→「実行」）。"
+            gh release create "$VERSION" out/Reversi3D-Setup.exe --target "$GITHUB_SHA" --title "リバーシ3D $VERSION" \
+              --notes "Windows 版のインストーラーです。Reversi3D-Setup.exe をダウンロードして実行してください。署名をしていないため、初回に Windows の警告が出ることがあります（「詳細情報」→「実行」）。"
           fi

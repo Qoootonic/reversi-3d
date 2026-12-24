@@ -1,9 +1,9 @@
 {
-  "name": "othello-3d",
-  "productName": "Othello 3D",
-  "version": "0.1.1",
-  "description": "ブラウザとWindowsで遊べる3Dオセロ",
-  "author": "othello-3d",
+  "name": "reversi-3d",
+  "productName": "Reversi 3D",
+  "version": "0.1.2",
+  "description": "ブラウザとWindowsで遊べるリバーシ3D",
+  "author": "reversi-3d",
   "private": true,
   "type": "module",
   "main": "electron/main.cjs",
@@ -23,13 +23,13 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
-    "build:engine": "asc engine/othello.ts -O3 --noAssert --runtime stub --use abort= --enable bulk-memory -o engine/engine.wasm && node tools/pack-engine.mjs",
+    "build:engine": "asc engine/reversi.ts -O3 --noAssert --runtime stub --use abort= --enable bulk-memory -o engine/engine.wasm && node tools/pack-engine.mjs",
     "electron": "vite build && electron .",
     "dist:win": "vite build && electron-builder --win nsis --publish never"
   },
   "build": {
     "appId": "io.github.kimu22734121-byte.othello3d",
-    "productName": "Othello3D",
+    "productName": "Reversi3D",
     "files": [
       "dist/**",
       "electron/**",
@@ -52,7 +52,7 @@
         }
       ],
       "icon": "electron/icon.png",
-      "artifactName": "Othello3D-Setup.${ext}"
+      "artifactName": "Reversi3D-Setup.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -60,7 +60,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "オセロ 3D",
+      "shortcutName": "リバーシ3D",
       "installerLanguages": [
         "ja_JP"
       ],
