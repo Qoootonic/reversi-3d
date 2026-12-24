@@ -1,0 +1,69 @@
+name: テストと Windows 版のビルド
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+        env: { ELECTRON_SKIP_BINARY_DOWNLOAD: '1' }
+      - run: npm test
+      - run: npm run build
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run dist:win
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - name: できたアプリを起動して確認
+        shell: bash
+        run: |
+          ./release/win-unpacked/Othello3D.exe --smoke-test --enable-unsafe-swiftshader --ignore-gpu-blocklist > smoke.log 2>&1 || { cat smoke.log; exit 1; }
+          cat smoke.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: release/Othello3D-Setup.exe
+          if-no-files-found: error
+
+  # package.json の version に対応するリリースがまだ無いときだけ公開する
+  release:
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: windows, path: out }
+      - name: リリースに exe を置く
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="v$(node -p "require('./package.json').version")"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "$VERSION は公開済みです。新しく公開するには package.json の version を上げてください"
+          else
+            gh release create "$VERSION" out/Othello3D-Setup.exe --target "$GITHUB_SHA" --title "オセロ 3D $VERSION" \
+              --notes "Windows 版のインストーラーです。Othello3D-Setup.exe をダウンロードして実行してください。署名をしていないため、初回に Windows の警告が出ることがあります（「詳細情報」→「実行」）。"
+          fi
