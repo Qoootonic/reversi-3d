@@ -1,7 +1,7 @@
 /** 部屋との通信。切れたら同じ席へ自動でつなぎ直す。局面の判断はサーバーに任せる */
 
 // Windows版が使うサーバー。Web版は自分が置かれているアドレスを使うので関係ない
-const DESKTOP_SERVER = '';
+const DESKTOP_SERVER = 'https://reversi-3d.kimu22734121.workers.dev';
 const origin = location.protocol === 'app:' ? DESKTOP_SERVER : location.origin;
 
 /** ネット対戦のサーバーがある場所で開かれているか */

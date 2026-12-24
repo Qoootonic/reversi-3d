@@ -1,4 +1,4 @@
-// Windows版（Electron）。Web版と同じ dist をそのまま読み込み、通信は一切行わない
+// Windows版（Electron）。Web版と同じ dist をそのまま読み込む。通信するのはネット対戦のときだけ
 const { app, BrowserWindow, Menu, net, protocol, session, shell } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -37,7 +37,7 @@ app.whenReady().then(async () => {
     if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return new Response('Not found', { status: 404 });
     return net.fetch(pathToFileURL(file).toString());
   });
-  session.defaultSession.setPermissionRequestHandler((_w, _p, done) => done(false));
+  session.defaultSession.setPermissionRequestHandler((_w, permission, done) => done(permission === 'clipboard-sanitized-write')); // 招待リンクのコピーだけ許す
   Menu.setApplicationMenu(null);
   const win = createWindow();
 
