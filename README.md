@@ -2,12 +2,15 @@
 
 暗いバーのテーブルに置いた盤で遊ぶ、3Dのリバーシです。ブラウザと Windows アプリの両方で、同じコードが動きます。
 
+- **ブラウザで遊ぶ**：https://reversi-3d.qoootonic.workers.dev
+- **Windows版**：[Reversi3D-Setup.exe](https://github.com/Qoootonic/reversi-3d/releases/latest/download/Reversi3D-Setup.exe)
+
 - **CPU対戦**（入門・初級・中級・上級・達人）と、人間対人間（1台を2人で交互に使う）の対局。「対戦相手」で「人間（2人で交互）」を選ぶ
 - 待った、ヒント、形勢、投了、棋譜の閲覧と途中からの再開、保存・読込（6か所）、自動保存
 - 終局後に、石の数え上げと形勢のグラフ（逆転した手も表示）
 - パソコンはクリック、スマートフォンはタップ（横向き推奨）
 
-- **ネット対戦**（Web版）：部屋コードか招待リンクで、離れた相手と対局
+- **ネット対戦**：部屋コードか招待リンクで、離れた相手と対局
 
 ## ネット対戦
 
@@ -78,6 +81,8 @@ npm run electron   # Windows版と同じ画面を手元で起動
 Cloudflare Workers（画面の配信と入口）と Durable Objects（1部屋に1つ、SQLite版）で動きます。設定は `wrangler.jsonc` にあります。
 手の判定は `src/core/rules.js` を使ってサーバーで行い、画面から届いた手はそのまま信用しません。
 秘密の鍵やトークンは使いません。リポジトリにも置かないでください。
+`main` に push すると、Cloudflare が自動でビルドして公開します。
+Windows版がつなぐ先は `src/online/room-client.js` の `DESKTOP_SERVER` です。公開URLを変えたら、ここも直して新しい版を出してください。
 
 ### Windows版の公開
 
