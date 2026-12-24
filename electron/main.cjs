@@ -14,7 +14,7 @@ if (!app.requestSingleInstanceLock()) app.quit();
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1440, height: 860, minWidth: 900, minHeight: 540, backgroundColor: '#070403', title: 'オセロ',
+    width: 1440, height: 860, minWidth: 900, minHeight: 540, backgroundColor: '#070403', title: 'リバーシ3D',
     icon: path.join(__dirname, 'icon.png'), show: false,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
   });

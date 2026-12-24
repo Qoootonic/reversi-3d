@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>オセロ — 3D</title>
-<meta name="claude:search" content="暗いバーのテーブルに置いた盤で遊ぶ3Dのオセロ（リバーシ）。CPU5段階、または1台を2人で交互に使って対局する。ヒント、形勢、待った、保存、棋譜の閲覧、終局後の形勢グラフ付き。A 3D Othello / Reversi board game in a dim whisky-bar setting.">
+<title>リバーシ3D</title>
+<meta name="claude:search" content="暗いバーのテーブルに置いた盤で遊ぶ3Dのリバーシ。CPU5段階、または1台を2人で交互に使って対局する。ヒント、形勢、待った、保存、棋譜の閲覧、終局後の形勢グラフ付き。A 3D Reversi board game in a dim whisky-bar setting.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0705">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,19 +11,19 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body data-screen="loading">
-<canvas id="stage" aria-label="オセロの盤"></canvas>
+<canvas id="stage" aria-label="リバーシの盤"></canvas>
 
 <div id="loading"><p>準備しています…</p></div>
 
 <section id="title" aria-label="タイトル">
-  <h1><span class="en">OTHELLO</span><span class="ja">オセロ</span></h1>
+  <h1><span class="en">REVERSI</span><span class="ja">リバーシ</span></h1>
   <nav>
     <button id="t-resume" hidden><b>続きから再開</b><small></small></button>
     <button id="t-start"><b>スタート</b></button>
     <button id="t-settings"><b>設定</b></button>
     <button id="t-quit" hidden><b>終了</b></button>
   </nav>
-  <a id="download" hidden href="https://github.com/kimu22734121-byte/othello-3d/releases/latest/download/Othello3D-Setup.exe">Windows版をダウンロード</a>
+  <a id="download" hidden href="https://github.com/kimu22734121-byte/othello-3d/releases/latest/download/Reversi3D-Setup.exe">Windows版をダウンロード</a>
 </section>
 
 <section id="hud" aria-label="対局">

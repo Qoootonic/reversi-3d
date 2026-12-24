@@ -1,4 +1,4 @@
-// オセロの探索エンジン（AssemblyScript → WebAssembly）。
+// リバーシの探索エンジン（AssemblyScript → WebAssembly）。
 // P = 手番側の石、O = 相手の石。ビット s が立っていればマス s に石がある（0 = a1）。
 // 点数の単位は SCALE = 石1個。
 
