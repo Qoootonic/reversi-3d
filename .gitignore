@@ -3,3 +3,6 @@ dist/
 release/
 .DS_Store
 *.log
+.wrangler/
+.dev.vars*
+.env*

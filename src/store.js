@@ -24,7 +24,7 @@ function write(key, value) {
 }
 
 export const DEFAULTS = {
-  mode: 'cpu', color: 1, level: 1,
+  mode: 'cpu', color: 1, level: 1, nickname: '',
   bgmOn: true, bgmVolume: 55, sfxOn: true, sfxVolume: 75,
   effects: true, high: true,
 };
@@ -37,9 +37,17 @@ export function loadSettings() {
   s.level = Math.round(num(s.level, 1, 5, 1));
   s.bgmVolume = num(s.bgmVolume, 0, 100, DEFAULTS.bgmVolume);
   s.sfxVolume = num(s.sfxVolume, 0, 100, DEFAULTS.sfxVolume);
+  s.nickname = typeof s.nickname === 'string' ? s.nickname.slice(0, 12) : '';
   return s;
 }
 export const saveSettings = (s) => write('settings', s);
+
+/** 最後に入った部屋と、その席の合鍵 */
+export function loadRoom() {
+  const r = read('room', null);
+  return r && /^[A-Z0-9]{5}$/.test(r.code) && typeof r.token === 'string' ? r : null;
+}
+export const saveRoom = (room) => write('room', room);
 
 export const SLOTS = 6;
 export const loadAuto = () => read('auto', null);

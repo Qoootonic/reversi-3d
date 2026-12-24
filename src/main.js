@@ -6,6 +6,8 @@ import { Audio } from './audio/audio.js';
 import { BLACK, parseSquare, replay } from './core/rules.js';
 import { GameController } from './game.js';
 import { Stage } from './scene/stage.js';
+import { Lobby } from './online/lobby.js';
+import { codeFromHash, onlineAvailable } from './online/room-client.js';
 import { loadSettings } from './store.js';
 import { newGameDialog, settingsDialog } from './ui/dialogs.js';
 
@@ -37,6 +39,13 @@ async function main() {
     stage.moveCamera('title', ms);
   };
   game.onExit = () => showTitle(1600);
+  const lobby = new Lobby(game, settings);
+  const checkInvite = () => {
+    const code = codeFromHash();
+    if (!code || game.active) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    lobby.invited(code);
+  };
 
   // 音はブラウザの決まりで、最初の操作のあとからしか鳴らせない
   for (const type of ['pointerdown', 'pointerup', 'keydown']) addEventListener(type, () => audio.unlock(), { capture: true });
@@ -50,6 +59,7 @@ async function main() {
     if (r) game.open(r);
   });
   $('t-settings').addEventListener('click', () => settingsDialog(settings, (name) => game.settingsChanged(name), false));
+  $('t-online').addEventListener('click', () => lobby.open());
   $('rotate').querySelector('button').addEventListener('click', () => $('rotate').classList.add('off'));
   $('download').hidden = isElectron;
   $('t-quit').hidden = !isElectron;
@@ -59,6 +69,11 @@ async function main() {
   window.othello = game;
   showTitle(0);
   stage.start();
+  if (await onlineAvailable()) {
+    $('t-online').hidden = false;
+    checkInvite();
+    addEventListener('hashchange', checkInvite);
+  }
 }
 
 main().catch((e) => {

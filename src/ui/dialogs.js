@@ -43,7 +43,7 @@ export const confirmDialog = (title, text, ok, cancel = 'やめる') => openDial
   `<h2>${title}</h2><p>${text}</p><div class="actions"><button class="btn" data-act="cancel">${cancel}</button><button class="btn main" data-act="ok">${ok}</button></div>`,
 ).then((v) => v === 'ok');
 
-const seg = (name, legend, options, value) => `<fieldset data-row="${name}"><legend>${legend}</legend><div class="seg">${options
+export const seg = (name, legend, options, value) => `<fieldset data-row="${name}"><legend>${legend}</legend><div class="seg">${options
   .map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(value) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 
 const gameRows = (s) => seg('mode', '対戦相手', [['cpu', 'CPU'], ['two', '人間（2人で交互）']], s.mode)
