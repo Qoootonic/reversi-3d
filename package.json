@@ -1,7 +1,7 @@
 {
   "name": "reversi-3d",
   "productName": "Reversi 3D",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "ブラウザとWindowsで遊べるリバーシ3D",
   "author": "reversi-3d",
   "private": true,
