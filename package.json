@@ -1,7 +1,7 @@
 {
   "name": "othello-3d",
   "productName": "Othello 3D",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ブラウザとWindowsで遊べる3Dオセロ",
   "author": "othello-3d",
   "private": true,

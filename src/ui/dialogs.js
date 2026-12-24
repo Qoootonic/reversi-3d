@@ -46,9 +46,10 @@ export const confirmDialog = (title, text, ok, cancel = 'やめる') => openDial
 const seg = (name, legend, options, value) => `<fieldset data-row="${name}"><legend>${legend}</legend><div class="seg">${options
   .map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(value) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 
-const gameRows = (s) => seg('mode', '対戦相手', [['cpu', 'CPU'], ['two', '2人で交互']], s.mode)
+const gameRows = (s) => seg('mode', '対戦相手', [['cpu', 'CPU'], ['two', '人間（2人で交互）']], s.mode)
   + seg('color', '自分の色', [[1, '黒（先手）'], [2, '白']], s.color)
-  + seg('level', 'CPUの強さ', LEVELS.map((l) => [l.id, l.name]), s.level);
+  + seg('level', 'CPUの強さ', LEVELS.map((l) => [l.id, l.name]), s.level)
+  + '<p class="note" data-row="two">この端末を2人で交互に使って、人間同士で対局します。手前が黒（先手）、奥が白です。</p>';
 
 const volume = (key, name, s) => `<fieldset><legend>${name}</legend><div class="vol"><div class="seg">${[[1, 'オン'], [0, 'オフ']]
   .map(([v, t]) => `<label><input type="radio" name="${key}On" value="${v}" ${!!v === s[`${key}On`] ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
@@ -56,9 +57,8 @@ const volume = (key, name, s) => `<fieldset><legend>${name}</legend><div class="
 
 function bind(root, settings, onChange) {
   const rows = () => {
-    for (const r of ['color', 'level']) {
-      const f = root.querySelector(`[data-row="${r}"]`);
-      if (f) f.style.display = settings.mode === 'two' ? 'none' : '';
+    for (const [r, mode] of [['color', 'cpu'], ['level', 'cpu'], ['two', 'two']]) {
+      root.querySelector(`[data-row="${r}"]`).style.display = settings.mode === mode ? '' : 'none';
     }
   };
   rows();

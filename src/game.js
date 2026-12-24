@@ -182,7 +182,7 @@ export class GameController {
     const d = GameController.parse(data);
     if (!d) return null;
     const { black, white } = countDiscs(d.game.board);
-    const who = d.session.mode === 'two' ? '2人で交互' : `CPU ${LEVELS[d.session.level - 1].name}（あなたは${colorName(d.session.color)}）`;
+    const who = d.session.mode === 'two' ? '人間同士（2人で交互）' : `CPU ${LEVELS[d.session.level - 1].name}（あなたは${colorName(d.session.color)}）`;
     const t = new Date(d.savedAt);
     const at = `${t.getMonth() + 1}/${t.getDate()} ${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}`;
     return { title: who, detail: `${d.game.result ? '終局' : `${d.game.moves.length}手目`}　黒${black} 白${white}　${at}` };
