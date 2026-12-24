@@ -30,7 +30,7 @@
     "dist:win": "vite build && electron-builder --win nsis --publish never"
   },
   "build": {
-    "appId": "io.github.kimu22734121-byte.othello3d",
+    "appId": "io.github.qoootonic.reversi3d",
     "productName": "Reversi3D",
     "files": [
       "dist/**",
