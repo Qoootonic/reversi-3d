@@ -1,10 +1,10 @@
 /** ネット対戦の入口：部屋を作る・入る・待つ画面 */
-import { closeDialog, openDialog, seg } from '../ui/dialogs.js';
+import { closeDialog, field, openDialog, seg } from '../ui/dialogs.js';
 import { loadRoom, saveRoom, saveSettings } from '../store.js';
 import { RoomClient, createRoom, inviteLink } from './room-client.js';
 
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const nameRow = (name) => `<fieldset><legend>ニックネーム</legend><input class="text" name="nick" maxlength="12" autocomplete="off" placeholder="なくてもかまいません" value="${escape(name)}"></fieldset>`;
+const nameRow = (name) => field('ニックネーム', `<input class="text" name="nick" maxlength="12" autocomplete="off" placeholder="なくてもかまいません" aria-label="ニックネーム" value="${escape(name)}">`);
 const alertDialog = (title, text) => openDialog(`<h2>${title}</h2><p>${escape(text)}</p><div class="actions"><button class="btn main" data-act="ok">閉じる</button></div>`);
 
 export class Lobby {
@@ -29,7 +29,7 @@ export class Lobby {
     const act = await openDialog(`<h2>ネット対戦</h2>${nameRow(form.nick)}
       ${seg('pref', '自分の色', [['black', '黒（先手）'], ['white', '白'], ['random', 'ランダム']], form.pref)}
       <div class="actions"><button class="btn main" data-act="create">部屋を作る</button></div>
-      <fieldset class="line"><legend>部屋に入る</legend><div class="join"><input class="text code" name="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="部屋コード" aria-label="部屋コード"><button class="btn" data-act="join">入る</button></div></fieldset>
+      <div class="line">${field('部屋に入る', `<div class="join"><input class="text code" name="code" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="部屋コード" aria-label="部屋コード"><button class="btn" data-act="join">入る</button></div>`)}</div>
       <div class="actions">${last ? `<button class="btn" data-act="back">前の部屋（${escape(last.code)}）に戻る</button>` : ''}<button class="btn" data-act="cancel">閉じる</button></div>`,
     { setup: (r) => this.form(r, form) });
     if (act === 'cancel') return;

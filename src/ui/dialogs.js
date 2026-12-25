@@ -43,17 +43,20 @@ export const confirmDialog = (title, text, ok, cancel = 'やめる') => openDial
   `<h2>${title}</h2><p>${text}</p><div class="actions"><button class="btn" data-act="cancel">${cancel}</button><button class="btn main" data-act="ok">${ok}</button></div>`,
 ).then((v) => v === 'ok');
 
-export const seg = (name, legend, options, value) => `<fieldset data-row="${name}"><legend>${legend}</legend><div class="seg">${options
-  .map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(value) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
+// fieldset と legend は Safari で横に並ばないので使わず、同じ意味を role で伝える
+export const field = (name, body, attrs = '') => `<div class="field" role="group" aria-label="${name}" ${attrs}><span class="label" aria-hidden="true">${name}</span>${body}</div>`;
+
+export const seg = (name, legend, options, value) => field(legend, `<div class="seg">${options
+  .map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(v) === String(value) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>`, `data-row="${name}"`);
 
 const gameRows = (s) => seg('mode', '対戦相手', [['cpu', 'CPU'], ['two', '人間（2人で交互）']], s.mode)
   + seg('color', '自分の色', [[1, '黒（先手）'], [2, '白']], s.color)
   + seg('level', 'CPUの強さ', LEVELS.map((l) => [l.id, l.name]), s.level)
   + '<p class="note" data-row="two">この端末を2人で交互に使って、人間同士で対局します。手前が黒（先手）、奥が白です。</p>';
 
-const volume = (key, name, s) => `<fieldset><legend>${name}</legend><div class="vol"><div class="seg">${[[1, 'オン'], [0, 'オフ']]
+const volume = (key, name, s) => field(name, `<div class="vol"><div class="seg">${[[1, 'オン'], [0, 'オフ']]
   .map(([v, t]) => `<label><input type="radio" name="${key}On" value="${v}" ${!!v === s[`${key}On`] ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
-  <input type="range" name="${key}Volume" min="0" max="100" value="${s[`${key}Volume`]}" aria-label="${name}の音量"><output>${s[`${key}Volume`]}</output></div></fieldset>`;
+  <input type="range" name="${key}Volume" min="0" max="100" value="${s[`${key}Volume`]}" aria-label="${name}の音量"><output>${s[`${key}Volume`]}</output></div>`);
 
 function bind(root, settings, onChange) {
   const rows = () => {
