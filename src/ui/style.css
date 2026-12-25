@@ -97,8 +97,8 @@ body:not([data-screen=loading]) #loading { opacity: 0; }
 .panel { pointer-events: auto; width: min(560px, 100%); max-height: 100%; overflow-y: auto; background: #150d09f2; border: 1px solid rgba(220, 181, 111, .4); border-radius: 6px; padding: 22px 26px; box-shadow: 0 22px 70px #000; touch-action: pan-y; }
 .panel h2 { margin: 0 0 16px; font-size: 20px; font-weight: 600; letter-spacing: .06em; }
 .panel p { margin: 0 0 16px; }
-.panel fieldset { border: 0; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: 12px; }
-.panel legend { float: left; padding: 0; color: var(--dim); font-size: 14px; }
+.panel .field { margin: 0 0 14px; display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: 12px; }
+.panel .label { color: var(--dim); font-size: 14px; }
 .seg { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .seg label { flex: 1; position: relative; }
 .seg input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -152,7 +152,7 @@ input[type=range] { width: 100%; height: 42px; accent-color: var(--gold); touch-
   #top { top: calc(108px + var(--st)); }
   #message { max-width: 92vw; }
   .panel { padding: 18px 16px; }
-  .panel fieldset { grid-template-columns: 1fr; gap: 6px; }
+  .panel .field { grid-template-columns: 1fr; gap: 6px; }
   .seg span { font-size: 13px; }
   .vol { grid-template-columns: 100px 1fr 2.2em; }
 }
@@ -161,7 +161,7 @@ input.text { width: 100%; min-height: 42px; padding: 0 12px; font: 16px var(--ja
 input.code { text-transform: uppercase; letter-spacing: .12em; }
 input.code::placeholder { letter-spacing: 0; }
 .join { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-.panel fieldset.line { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.panel .line { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
 .room-code { font: 600 46px/1.1 Cinzel, var(--serif); letter-spacing: .16em; text-align: center; color: var(--gold); user-select: text; -webkit-user-select: text; }
 .room-code.small { font-size: 24px; }
 .plate .name { overflow: hidden; text-overflow: ellipsis; }
@@ -199,7 +199,7 @@ input.code::placeholder { letter-spacing: 0; }
   .panel p { margin-bottom: 8px; }
   .panel { padding: 14px 18px; }
   .panel h2 { margin-bottom: 10px; font-size: 18px; }
-  .panel fieldset { margin-bottom: 8px; }
+  .panel .field { margin-bottom: 8px; }
   .seg span { min-height: 38px; }
   input[type=range] { height: 38px; }
   .actions { margin-top: 10px; }
