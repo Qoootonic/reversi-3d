@@ -66,6 +66,11 @@ async function main() {
   $('t-quit').hidden = !isElectron;
   $('t-quit').addEventListener('click', () => window.close());
 
+  // iPhone は回転した直後に古い寸法を返すことがあるので、落ち着いてから測り直す
+  const remeasure = () => { scrollTo(0, 0); dispatchEvent(new Event('resize')); };
+  addEventListener('orientationchange', () => { for (const ms of [100, 400, 900]) setTimeout(remeasure, ms); });
+  new ResizeObserver(remeasure).observe(document.body);
+
   window.stage = stage;
   window.othello = game;
   showTitle(0);
