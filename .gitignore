@@ -7,3 +7,4 @@ release/
 .dev.vars*
 .env*
 release-old/
+release-old.json

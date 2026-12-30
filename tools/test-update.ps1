@@ -4,8 +4,8 @@ $ErrorActionPreference = 'Stop'
 $want = (Get-Content package.json -Raw | ConvertFrom-Json).version
 $port = 8765
 
-npx electron-builder --win nsis --publish never -c.extraMetadata.version=0.0.1 -c.directories.output=release-old `
-  -c.publish.provider=generic "-c.publish.url=http://127.0.0.1:$port"
+node tools/old-build-config.mjs $port
+npx electron-builder --win nsis --publish never --config release-old.json
 if ($LASTEXITCODE) { throw 'ビルドに失敗' }
 
 $server = Start-Process python -ArgumentList '-m', 'http.server', $port, '--bind', '127.0.0.1', '--directory', 'release' -PassThru -WindowStyle Hidden
