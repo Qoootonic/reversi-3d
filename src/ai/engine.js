@@ -101,13 +101,10 @@ export async function createEngine() {
       const scored = moves.map((s) => ({ square: s, score: pop(U(e.flipMask(P, O, s))) + random() * level.noise }));
       return { square: scored.sort((a, b) => b.score - a.score)[0].square, score: null };
     }
-    const empties = 64 - pop(P | O);
-    // 序盤はほぼ互角の手から選び、毎回同じ対局になるのを防ぐ
-    const variety = level.id >= 4 && empties > 50 ? 0.9 : 0;
-    const noise = Math.max(level.noise, variety);
+    // 点数を少しぶれさせる。強さの差になり、毎回同じ対局になるのも防ぐ
+    const { noise } = level;
     const r = scoreMoves(P, O, { ...level, margin: noise });
-    const list = r.exact && level.id >= 4 ? r.moves
-      : r.moves.map((m) => ({ ...m, key: m.score + (random() - 0.5) * 2 * noise })).sort((a, b) => b.key - a.key);
+    const list = r.moves.map((m) => ({ ...m, key: m.score + (random() - 0.5) * 2 * noise })).sort((a, b) => b.key - a.key);
     return { square: list[0].square, score: list[0].score, depth: r.depth, exact: r.exact };
   }
 

@@ -25,7 +25,7 @@ const randomGame = (rand, plies) => {
 
 test('どの強さでも、必ずルールどおりの手を返す', () => {
   const rand = rng(1);
-  for (let level = 1; level <= 4; level++) {
+  for (let level = 1; level <= 5; level++) {
     for (let i = 0; i < 12; i++) {
       const g = randomGame(rand, Math.floor(rand() * 58));
       if (g.result) continue;
@@ -75,7 +75,7 @@ test('強い段階ほど強い（1つ下の段階に勝ち越す）', () => {
     while (!g.result) g = playMove(g, engine.think(g.board, g.turn, g.turn === BLACK ? a : b, rand).square).game;
     return Math.sign(g.result.black - g.result.white);
   };
-  for (const [weak, strong] of [[1, 2], [2, 3], [3, 4]]) {
+  for (const [weak, strong] of [[1, 2], [2, 3], [3, 4], [4, 5]]) {
     let score = 0;
     for (let i = 0; i < 8; i++) score += play(strong, weak) - play(weak, strong);
     assert.ok(score > 0, `段階${strong} が 段階${weak} に勝ち越す（${score}）`);
