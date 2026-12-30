@@ -89,6 +89,14 @@ Windows版がつなぐ先は `src/online/room-client.js` の `DESKTOP_SERVER` �
 `main` または `claude/**` に push すると、GitHub Actions がテストをして `Reversi3D-Setup.exe` を作り、起動するところまで確認します。
 `package.json` の `version` に対応するリリースがまだなければ、GitHub のリリースに公開します。**新しい exe を公開するときは `version` を上げてください。**
 
+#### 自動更新
+
+v0.3.0 以降の Windows版は、起動の数秒後（その後は6時間ごと）に GitHub のリリースを確かめ、新しい版があれば裏でダウンロードします。
+**アプリを閉じると自動で新しい版に入れ替わります。** すぐに更新したいときは、タイトル画面の右下に出るボタンを押すと再起動して更新します。通信できないときは何も出さず、そのまま遊べます。
+
+- 仕組みは `electron/updater.cjs`（electron-updater）。リリースには exe と一緒に `latest.yml` と `.blockmap` が必要で、自動ビルドが一緒に置きます。
+- 自動ビルドでは `tools/test-update.ps1` が、古い版を入れて新しい版に入れ替わるまでを確かめます。
+
 インストーラーには署名をしていないため、初回に Windows の警告が出ることがあります（「詳細情報」→「実行」で進めます）。
 
 ## 素材の出典とライセンス

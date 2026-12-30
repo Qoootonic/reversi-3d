@@ -40,10 +40,19 @@ jobs:
         run: |
           ./release/win-unpacked/Reversi3D.exe --smoke-test --enable-unsafe-swiftshader --ignore-gpu-blocklist > smoke.log 2>&1 || { cat smoke.log; exit 1; }
           cat smoke.log
+      # 古い版を作って入れ、手元の配布場所から新しい版へ自動で入れ替わるかを確かめる
+      - name: 自動更新の確認
+        shell: pwsh
+        timeout-minutes: 12
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+        run: ./tools/test-update.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: release/Reversi3D-Setup.exe
+          path: |
+            release/Reversi3D-Setup.exe
+            release/Reversi3D-Setup.exe.blockmap
+            release/latest.yml
           if-no-files-found: error
 
   # package.json の version に対応するリリースがまだ無いときだけ公開する
@@ -64,6 +73,6 @@ jobs:
           if gh release view "$VERSION" >/dev/null 2>&1; then
             echo "$VERSION は公開済みです。新しく公開するには package.json の version を上げてください"
           else
-            gh release create "$VERSION" out/Reversi3D-Setup.exe --target "$GITHUB_SHA" --title "リバーシ3D $VERSION" \
-              --notes "Windows 版のインストーラーです。Reversi3D-Setup.exe をダウンロードして実行してください。署名をしていないため、初回に Windows の警告が出ることがあります（「詳細情報」→「実行」）。"
+            gh release create "$VERSION" out/Reversi3D-Setup.exe out/Reversi3D-Setup.exe.blockmap out/latest.yml --target "$GITHUB_SHA" --title "リバーシ3D $VERSION" \
+              --notes "Windows 版のインストーラーです。Reversi3D-Setup.exe をダウンロードして実行してください。署名をしていないため、初回に Windows の警告が出ることがあります（「詳細情報」→「実行」）。v0.3.0 以降は自動で新しい版に更新されます。"
           fi

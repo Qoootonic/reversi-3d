@@ -63,6 +63,16 @@ async function main() {
   $('t-online').addEventListener('click', () => lobby.open());
   $('rotate').querySelector('button').addEventListener('click', () => $('rotate').classList.add('off'));
   $('download').hidden = isElectron;
+  window.desktop?.onUpdateReady((version) => {
+    $('update').textContent = `新しい版（v${version}）に更新：再起動`;
+    $('update').title = '押さなくても、アプリを閉じると自動で新しくなります';
+    $('update').hidden = false;
+  });
+  $('update').addEventListener('click', () => {
+    $('update').disabled = true;
+    $('update').textContent = '更新しています…';
+    window.desktop.installUpdate();
+  });
   $('t-quit').hidden = !isElectron;
   $('t-quit').addEventListener('click', () => window.close());
 

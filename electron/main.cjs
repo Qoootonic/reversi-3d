@@ -1,7 +1,8 @@
-// Windows版（Electron）。Web版と同じ dist をそのまま読み込む。通信するのはネット対戦のときだけ
+// Windows版（Electron）。Web版と同じ dist をそのまま読み込む。通信するのはネット対戦と更新の確認だけ
 const { app, BrowserWindow, Menu, net, protocol, session, shell } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
+const { startUpdater } = require('./updater.cjs');
 
 const ROOT = path.join(__dirname, '..', 'dist');
 
@@ -16,7 +17,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: 1440, height: 860, minWidth: 900, minHeight: 540, backgroundColor: '#070403', title: 'リバーシ3D',
     icon: path.join(__dirname, 'icon.png'), show: false,
-    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, preload: path.join(__dirname, 'preload.cjs') },
   });
   win.once('ready-to-show', () => { win.maximize(); win.show(); });
   win.webContents.on('before-input-event', (_e, input) => {
@@ -40,6 +41,7 @@ app.whenReady().then(async () => {
   session.defaultSession.setPermissionRequestHandler((_w, permission, done) => done(permission === 'clipboard-sanitized-write')); // 招待リンクのコピーだけ許す
   Menu.setApplicationMenu(null);
   const win = createWindow();
+  if (!process.argv.includes('--smoke-test')) startUpdater(win);
 
   // 自動ビルドでの動作確認：起動して対局できる状態になったら終了する
   if (process.argv.includes('--smoke-test')) {
@@ -52,7 +54,7 @@ app.whenReady().then(async () => {
       })()`).catch(() => null);
       if (!r) return setTimeout(check, 1000);
       clearTimeout(timer);
-      console.log('smoke test:', JSON.stringify(r));
+      console.log('smoke test:', JSON.stringify({ version: app.getVersion(), ...r }));
       return app.exit(Number.isInteger(r.square) && !r.download ? 0 : 1);
     };
     check();

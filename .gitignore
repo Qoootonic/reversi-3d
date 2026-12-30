@@ -6,3 +6,4 @@ release/
 .wrangler/
 .dev.vars*
 .env*
+release-old/
